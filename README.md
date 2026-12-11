@@ -23,7 +23,7 @@ Disponibilizar uma aplicação web para cadastro, consulta, edição e exclusão
 - Angular 20
 - TypeScript
 - Angular Material
-- Reactive Forms
+- Reative Forms
 
 ### Infraestrutura
 
