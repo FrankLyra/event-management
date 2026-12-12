@@ -15,26 +15,26 @@ public class Event {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable=false, length=100)
+    @Column(name= "title",nullable=false, length=100)
     private String titulo;
-    @Column(nullable=false, length=1000)
+    @Column(name="description",nullable=false, length=1000)
     private String descricao;
 
     @Column(name= "event_date",nullable=false, length=200)
     private OffsetDateTime dataHora;
 
-    @Column(nullable=false, length=200)
+    @Column(name="location",nullable=false, length=200)
     private String local;
 
-    @Column(nullable=false)
+    @Column(name="deleted",nullable=false)
     private boolean deletado;
 
     @CreatedDate
-    @Column(name="creat_at",nullable=false, updatable = false)
+    @Column(name="created_at",nullable=false, updatable = false)
     private Instant creatAt;
 
     @LastModifiedDate
-    @Column(name = "update_at", nullable = false)
+    @Column(name = "updated_at", nullable = false)
     private Instant updateAt;
 
 
@@ -48,14 +48,14 @@ public class Event {
         this.local = local;
     }
 
-    public void setUpdate(String titulo, String descricao, OffsetDateTime dataHora, String local) {
+    public void update(String titulo, String descricao, OffsetDateTime dataHora, String local) {
         this.titulo = titulo;
         this.descricao = descricao;
         this.dataHora = dataHora;
         this.local = local;
     }
-    public void setDeletado(boolean deletado) {
-        this.deletado = deletado;
+    public void marqueComoDeletado() {
+        this.deletado = true;
     }
 
     public Long getId() {
