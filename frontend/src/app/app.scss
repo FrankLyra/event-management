@@ -1,0 +1,38 @@
+.app-toolbar {
+  background-color: var(--app-primary);
+  color: #ffffff;
+  padding: 0 32px;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  color: inherit;
+  text-decoration: none;
+
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+@media (max-width: 600px) {
+
+  .app-toolbar {
+    padding: 0 16px;
+  }
+
+  .app-brand {
+    font-size: 18px;
+  }
+
+  .app-container {
+    padding: 24px 16px;
+  }
+}
