@@ -1,8 +1,7 @@
-package com.eventmanagement.event.entity.repository;
+package com.eventmanagement.event.repository;
 
 import com.eventmanagement.config.JpaAuditoriaConfig;
 import com.eventmanagement.event.entity.Event;
-import com.eventmanagement.event.repository.EventRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
