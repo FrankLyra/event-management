@@ -53,4 +53,4 @@ O frontend é organizado por módulos e funcionalidades, consumindo os recursos 
 
 ## Status
 
-Em desenvolvimento.
+Desenvolvido.
