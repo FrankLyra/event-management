@@ -1,25 +1,83 @@
 services:
+
   db:
     image: postgres:17-alpine
     container_name: event-management-db
+
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
     ports:
       - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
     networks:
       - event-network
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
+    restart: unless-stopped
+
+
+  backend:
+    image: event-management-backend:1.0.0
+    container_name: event-management-backend
+
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - event-network
+
+    restart: unless-stopped
+
+
+  frontend:
+    image: event-management-frontend:1.0.0
+    container_name: event-management-frontend
+
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      backend:
+        condition: service_started
+
+    networks:
+      - event-network
+
+    restart: unless-stopped
+
+
 volumes:
   postgres_data:
+
 
 networks:
   event-network:
