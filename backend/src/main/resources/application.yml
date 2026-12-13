@@ -10,5 +10,22 @@ spring:
   flyway:
     enabled: true
 
+  mvc:
+    problemdetails:
+      enabled: true
+  web:
+    error:
+      include-stacktrace: never
+      include-message: never
+      include-binding-errors: never
+      include-exception: false
+
 server:
   port: 8080
+
+springdoc:
+  swagger-ui:
+    operations-sorter: method
+    tags-sorter: alpha
+  paths-to-match:
+    - /api/**
