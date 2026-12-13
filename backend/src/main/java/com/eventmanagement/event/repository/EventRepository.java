@@ -11,6 +11,4 @@ import java.util.Optional;
 public interface EventRepository extends JpaRepository<Event, Long> {
     Page<Event> findAllByDeletadoFalse(Pageable pageable);
     Optional<Event> findByIdAndDeletadoFalse(Long id);
-
-    List<Event> id(Long id);
 }

@@ -1,0 +1,15 @@
+mat-dialog-content {
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+mat-dialog-actions {
+  gap: 8px;
+}
+
+.delete-button {
+  background-color: var(--app-error);
+  color: #ffffff;
+}

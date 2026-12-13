@@ -41,7 +41,6 @@ O frontend é organizado por módulos e funcionalidades, consumindo os recursos 
 
 - `backend/`: API REST.
 - `frontend/`: aplicação Angular.
-- `docs/`: documentação e decisões arquiteturais.
 
 ## Princípios de desenvolvimento
 
