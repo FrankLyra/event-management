@@ -1,5 +1,128 @@
-<h1>Detalhes do evento</h1>
+<section class="page-header">
 
-<p>Informações do evento selecionado.</p>
+  <a mat-button routerLink="/events">
 
-<a routerLink="/events">Voltar</a>
+    <mat-icon>arrow_back</mat-icon>
+
+    Voltar para eventos
+
+  </a>
+
+  <h1>Detalhes do evento</h1>
+
+</section>
+
+<mat-card class="detail-card">
+
+  @if (loading()) {
+
+    <div class="state-container" role="status">
+
+      <mat-spinner diameter="40"></mat-spinner>
+
+      <p>Carregando evento...</p>
+
+    </div>
+
+  } @else if (errorMessage()) {
+
+    <div class="state-container error-container" role="alert">
+
+      <mat-icon>error_outline</mat-icon>
+
+      <p>{{ errorMessage() }}</p>
+
+      <a mat-stroked-button routerLink="/events">
+        Voltar
+      </a>
+
+    </div>
+
+  } @else if (event(); as currentEvent) {
+
+    <h2 class="event-title">
+      {{ currentEvent.titulo }}
+    </h2>
+
+    <div class="detail-field">
+
+      <span class="field-label">Descrição</span>
+
+      <p class="description">
+        {{ currentEvent.descricao }}
+      </p>
+
+    </div>
+
+    <div class="detail-grid">
+
+      <div class="detail-field">
+
+        <span class="field-label">Data e hora</span>
+
+        <span>
+          {{ currentEvent.dataHora | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+
+      </div>
+
+      <div class="detail-field">
+
+        <span class="field-label">Local</span>
+
+        <span>{{ currentEvent.local }}</span>
+
+      </div>
+
+      <div class="detail-field">
+
+        <span class="field-label">Criado em</span>
+
+        <span>
+          {{ currentEvent.createdAt | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+
+      </div>
+
+      <div class="detail-field">
+
+        <span class="field-label">Última atualização</span>
+
+        <span>
+          {{ currentEvent.updatedAt | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="detail-actions">
+
+      <button
+        mat-stroked-button
+        class="delete-button"
+        [disabled]="deleting()"
+        (click)="confirmDelete(currentEvent)">
+
+        <mat-icon>delete_outline</mat-icon>
+
+        {{ deleting() ? 'Excluindo...' : 'Excluir evento' }}
+
+      </button>
+
+      <a
+        mat-flat-button
+        [disabled]="deleting()"
+        [routerLink]="['/events', currentEvent.id, 'edit']">
+
+        <mat-icon>edit</mat-icon>
+
+        Editar evento
+
+      </a>
+
+    </div>
+
+  }
+
+</mat-card>

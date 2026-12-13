@@ -127,6 +127,18 @@
 
               </a>
 
+              <button
+                mat-icon-button
+                class="delete-button"
+                matTooltip="Excluir evento"
+                aria-label="Excluir evento"
+                [disabled]="loading() || deleting() || errorMessage() !== null"
+                (click)="confirmDelete(event)">
+
+                <mat-icon>delete_outline</mat-icon>
+
+              </button>
+
             </div>
 
           </td>
